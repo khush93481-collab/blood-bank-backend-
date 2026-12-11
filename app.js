@@ -13,9 +13,21 @@ const swaggerSpec = require('./config/swagger');
 
 const app = express();
 
+// Allowed frontend origins
+const allowedOrigins = [
+  'https://blood-camp-frontend.onrender.com',
+  'http://localhost:5173',
+  'http://localhost:3000',
+];
+
+// Also allow FRONTEND_URL from env, if you set one
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
 // Middleware
 app.use(cors({
-  origin: process.env.FRONTEND_URL || true,
+  origin: allowedOrigins,
   credentials: true
 }));
 app.use(express.json());
